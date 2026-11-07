@@ -70,7 +70,16 @@ sudo pacman -S clang clang-tools gcc cmake ninja ccache ripgrep fd fzf tree-sitt
 ## 注意
 
 - 仓库不含任何凭证、订阅链接或浏览器 profile。
-- `niri/config.kdl` 里的 `output` 段落绑定的是本机显示器型号，换机器后需要改。
+- `niri/config.kdl` 不含 `output` 节点，显示模式 / 缩放 / 位置全部走自动协商。需要固定时自行加：
+
+  ```kdl
+  output "eDP-1" {
+      mode "1920x1080@120"
+      scale 2
+  }
+  ```
+
+  用 `niri msg outputs` 查输出名。
 - `waybar/config` 中的 `on-click: "kitty -e htop"` 依赖 kitty，只用 alacritty 的话改成 `alacritty -e htop`。
 
 ## License
