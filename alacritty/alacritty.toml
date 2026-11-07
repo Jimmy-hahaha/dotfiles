@@ -1,0 +1,73 @@
+[terminal.shell]
+program = "/usr/bin/zsh"
+args = ["-l"]
+
+[general]
+live_config_reload = true
+
+[window]
+decorations = "none"
+dynamic_padding = true
+padding = { x = 0, y = 0 }
+# 客户端背景带 alpha，这才是真透明（能透出模糊壁纸）
+# 字形保持 100% 不透明，只有背景层半透明
+opacity = 0.7
+
+[font]
+size = 13.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "JetBrainsMono Nerd Font"
+style = "Italic"
+
+# 纯中性灰，无蓝调
+[colors.primary]
+background = "#0D0D0D"
+foreground = "#E6E6E6"
+dim_foreground = "#8C8C8C"
+bright_foreground = "#FFFFFF"
+
+[colors.cursor]
+text = "#0D0D0D"
+cursor = "#E6E6E6"
+
+[colors.vi_mode_cursor]
+text = "#0D0D0D"
+cursor = "#9A9A9A"
+
+[colors.selection]
+text = "#FFFFFF"
+background = "#2A2A2A"
+
+[colors.normal]
+black = "#141414"
+red = "#D97070"
+green = "#6FBF87"
+yellow = "#C9B072"
+blue = "#7C93B8"
+magenta = "#AE8DBE"
+cyan = "#79AEB8"
+white = "#C8C8C8"
+
+[colors.bright]
+black = "#444444"
+red = "#EE8C8C"
+green = "#8FDBA6"
+yellow = "#E3C98F"
+blue = "#9AAED0"
+magenta = "#C8A9D6"
+cyan = "#96C7D0"
+white = "#FFFFFF"
+
+[[keyboard.bindings]]
+key = "A"
+mods = "Control"
+chars = "\u0001"

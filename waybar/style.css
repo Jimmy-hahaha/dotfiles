@@ -1,0 +1,92 @@
+/* JetBrainsMono Nerd Font Mono —— 等宽变体，图标占位宽度一致，不会左右跳动 */
+* {
+    font-family: "JetBrainsMono Nerd Font Mono";
+    font-size: 13px;
+    min-height: 0;
+    color: #e6e6e6;
+    padding: 0 8px;
+}
+
+window#waybar {
+    background-color: transparent;
+}
+
+/* ── 工作区 ─────────────────────────────────────────────── */
+#niri-workspaces,
+#workspaces {
+    margin: 2px 10px;
+}
+
+#niri-workspaces button,
+#workspaces button {
+    min-width: 22px;
+    border-radius: 6px;
+    padding: 2px 6px;
+    color: #9a9a9a;
+    background-color: transparent;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+#niri-workspaces button:hover,
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: #2e2e2e;
+}
+
+#niri-workspaces button.active,
+#niri-workspaces button.focused,
+#workspaces button.active,
+#workspaces button.focused {
+    color: #1a1a1a;
+    background-color: #7c9d96;
+    font-weight: bold;
+}
+
+/* 忙碌 / 等待窗口的工作区 */
+#niri-workspaces button.urgent,
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: #d08770;
+}
+
+/* ── 状态色 ─────────────────────────────────────────────── */
+#memory.warning,
+#battery.warning {
+    color: #e5c07b;
+}
+
+#memory.critical,
+#battery.critical {
+    color: #e06c75;
+}
+
+#network.disconnected {
+    color: #6b6b6b;
+}
+
+/* ── 托盘 ───────────────────────────────────────────────── */
+#tray {
+    padding: 0 4px;
+}
+
+#tray > .passive,
+#tray > .needs-attention {
+    margin: 0 2px;
+}
+
+/* ── 电池充满/充电时不高亮 ───────────────────────────────── */
+#battery.charging,
+#battery.plugged {
+    color: #7c9d96;
+}
+
+/* ── 悬停反馈 ───────────────────────────────────────────── */
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover {
+    background-color: #2e2e2e;
+    border-radius: 4px;
+}

@@ -1,0 +1,14 @@
+[Added Associations]
+text/markdown=md-viewer.desktop;firefox.desktop;code-oss.desktop;
+x-scheme-handler/clash=clash-verge.desktop;
+x-scheme-handler/clash-verge=clash-verge.desktop;
+application/x-zerosize=nvim.desktop;
+image/png=imv.desktop;thorium-browser-avx2.desktop;
+image/jpeg=imv-dir.desktop;
+
+[Default Applications]
+x-scheme-handler/clash=clash-verge.desktop;
+x-scheme-handler/clash-verge=clash-verge.desktop;
+x-scheme-handler/workbuddy=workbuddy.desktop
+application/x-zerosize=nvim.desktop
+x-scheme-handler/unsloth=unsloth-studio-handler.desktop

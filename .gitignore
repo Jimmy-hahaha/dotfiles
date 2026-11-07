@@ -1,0 +1,40 @@
+# OS / editor / app state — never belongs in a dotfiles repo
+mozilla/
+chromium/
+thorium/
+google-chrome-for-testing/
+google-chrome-for-testing-headless/
+Code - OSS/
+falkon/
+cef_user_data/
+obs-studio/
+Typora/
+superfile/*.db
+*.log
+*.bak
+*.bak-*
+*.orig
+*~
+*.swp
+*.swo
+
+# Secrets and machine-specific state
+clash-verge-rev/
+.io.github.clash-verge-rev*
+*f/*subscription*
+.env
+*.key
+*.pem
+id_rsa*
+credentials*
+auth.json
+token*
+*secret*
+
+# Local overrides (machine-specific, should not be committed)
+*.local
+local.*
+
+# Neovim runtime state — regenerate with :Lazy
+nvim/lazy-lock.json.orig
+nvim/plugin/
