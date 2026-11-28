@@ -427,8 +427,9 @@ layer-rule {
     }
 }
 
-// Mako：通知面板走同一套 xray 模糊；圆角与 mako 的 border-radius=8 对齐。
-// mako 背景色需带 alpha（见 mako/config），否则不透明背景会完全挡住模糊。
+// Mako：通知面板用实时模糊（xray false），才能看到背后的窗口内容。
+// xray 只模糊壁纸快照，而壁纸在通知区域是纯黑，效果完全不可见。
+// 注意：xray false 属实验性路径，通知淡入淡出期间可能短暂不显示模糊。
 layer-rule {
     match namespace="^notifications$"
 
@@ -436,7 +437,7 @@ layer-rule {
 
     background-effect {
         blur true
-        xray true
+        xray false
     }
 }
 
