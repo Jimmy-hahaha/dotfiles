@@ -1,4 +1,6 @@
 background-color=#282a36b3
+# surface 内的透明留白（默认给阴影预留），设为 0 让 niri 的模糊区域与通知卡片对齐
+margin=0
 text-color=#44475a
 border-color=#7fc8ff
 border-size=3
