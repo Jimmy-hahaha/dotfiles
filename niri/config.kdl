@@ -427,6 +427,19 @@ layer-rule {
     }
 }
 
+// Mako：通知面板走同一套 xray 模糊；圆角与 mako 的 border-radius=8 对齐。
+// mako 背景色需带 alpha（见 mako/config），否则不透明背景会完全挡住模糊。
+layer-rule {
+    match namespace="^notifications$"
+
+    geometry-corner-radius 8
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
