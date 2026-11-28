@@ -5,7 +5,7 @@
     "margin-top": 0,
     "margin-bottom": 0,
 
-    "modules-left":  ["tray"],
+    "modules-left":  ["custom/mpris-icon", "custom/mpris-scroll", "tray"],
     "modules-center": ["clock"],
     "modules-right":  ["pulseaudio", "battery"],
 
@@ -47,6 +47,32 @@
         "format-disabled": "",
         "max-length": 20,
         "tooltip": true
+    },
+
+    // ── 媒体控制：固定图标 + 平滑滚动标题 ─────────────────────
+    "custom/mpris-icon": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/waybar/mpris-icon.py",
+        "on-click": "playerctl -p playerctld play-pause",
+        "on-click-middle": "playerctl -p playerctld previous",
+        "on-click-right": "playerctl -p playerctld next",
+        "on-scroll-up": "playerctl -p playerctld next",
+        "on-scroll-down": "playerctl -p playerctld previous"
+    },
+    "custom/mpris-scroll": {
+        "format": "{}",
+        "return-type": "json",
+        "exec": "~/.config/waybar/mpris-scroll.py",
+        "min-length": 18,
+        "max-length": 18,
+        "align": 0.0,
+        "justify": "left",
+        "on-click": "playerctl -p playerctld play-pause",
+        "on-click-middle": "playerctl -p playerctld previous",
+        "on-click-right": "playerctl -p playerctld next",
+        "on-scroll-up": "playerctl -p playerctld next",
+        "on-scroll-down": "playerctl -p playerctld previous"
     },
 
     // ── 托盘 ──────────────────────────────────────────────

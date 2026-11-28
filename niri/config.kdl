@@ -11,7 +11,6 @@ environment {
     MOZ_ENABLE_WAYLAND "1"
     QT_QPA_PLATFORM "wayland"
     ELECTRON_OZONE_PLATFORM_HINT "auto"
-    DISPLAY null
 }
 
 // 指针光标设置。
@@ -186,7 +185,7 @@ layout {
         // off
 
         // How many logical pixels the ring extends out from the windows.
-        width 4
+        width 3
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -296,7 +295,6 @@ layout {
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
-spawn-at-startup "alacritty"
 spawn-sh-at-startup "dbus-update-activation-enviroment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri & /usr/lib/xdg-desktop-portal-gnome"
 spawn-at-startup "fcitx5"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
@@ -410,6 +408,18 @@ window-rule {
     opacity 0.72
 
     draw-border-with-background false
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+// Fuzzel：与 Alacritty 对齐的 xray 模糊（layer-shell 用 layer-rule）。
+layer-rule {
+    match namespace="^launcher$"
+
+    geometry-corner-radius 8
 
     background-effect {
         blur true

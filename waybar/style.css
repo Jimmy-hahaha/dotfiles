@@ -64,6 +64,31 @@ window#waybar {
     color: #6b6b6b;
 }
 
+/* ── 媒体控制 ───────────────────────────────────────────── */
+@keyframes mpris-smooth {
+    from { margin-left: 0px; }
+    to { margin-left: -8px; }
+}
+
+#custom-mpris-icon,
+#custom-mpris-scroll {
+    margin: 0 4px;
+}
+
+#custom-mpris-icon.playing,
+#custom-mpris-scroll.playing {
+    color: #7c9d96;
+}
+
+#custom-mpris-icon.paused,
+#custom-mpris-scroll.paused {
+    color: #9a9a9a;
+}
+
+#custom-mpris-scroll label {
+    animation: mpris-smooth 0.12s linear infinite;
+}
+
 /* ── 托盘 ───────────────────────────────────────────────── */
 #tray {
     padding: 0 4px;
@@ -84,6 +109,8 @@ window#waybar {
 #cpu:hover,
 #memory:hover,
 #network:hover,
+#custom-mpris-icon:hover,
+#custom-mpris-scroll:hover,
 #pulseaudio:hover,
 #battery:hover,
 #clock:hover {

@@ -38,3 +38,7 @@ local.*
 # Neovim runtime state — regenerate with :Lazy
 nvim/lazy-lock.json.orig
 nvim/plugin/
+
+# Python bytecode (waybar custom scripts)
+__pycache__/
+*.pyc

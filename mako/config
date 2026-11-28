@@ -1,12 +1,17 @@
 background-color=#282a36
 text-color=#44475a
-border-color=#282a36
+border-color=#7fc8ff
+border-size=3
+border-radius=8
+anchor=top-right
+outer-margin=4,4,0,0
+default-timeout=10000
 
 [urgency=low]
-border-color=#282a36
+border-color=#505050
 
 [urgency=normal]
-border-color=#f1fa8c
+border-color=#7fc8ff
 
 [urgency=high]
-border-color=#ff5555
+border-color=#9b0000
