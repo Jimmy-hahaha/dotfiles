@@ -123,7 +123,7 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "mako"
 spawn-at-startup "clipse" "--listen"
 spawn-at-startup "swayosd-server"
-spawn-at-startup "swaybg" "-i" "/home/xuejiaming//Pictures/wall/wall.png"
+spawn-at-startup "swaybg" "-i" "/home/xuejiaming/Dev/other/dotfiles/wallpaper/wall.png"
 
 // 请求客户端省略客户端侧装饰，边框会画在窗口外侧。
 // 注意：需重启应用才能生效。
