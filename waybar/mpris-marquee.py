@@ -20,7 +20,7 @@ PAD = 8
 ICON_W = 22
 TITLE_X = PAD + ICON_W
 TITLE_W = WIDTH - TITLE_X - PAD
-SPEED = 0.6  # px per frame at ~30 fps
+SPEED = 0.6
 REFRESH_MS = 100
 METADATA_EVERY = 10
 
@@ -44,7 +44,6 @@ artist = ""
 offset = 0.0
 frame = 0
 
-
 def ctrl(*args):
     try:
         out = subprocess.check_output(
@@ -57,7 +56,6 @@ def ctrl(*args):
     except Exception:
         return ""
 
-
 def refresh():
     global status, title, artist, offset
     new_status = ctrl("status")
@@ -67,7 +65,6 @@ def refresh():
         offset = 0.0
     status, title, artist = new_status, new_title, new_artist
 
-
 def layout(widget, text, size=13):
     font = Pango.FontDescription("JetBrainsMono Nerd Font Mono")
     font.set_absolute_size(size * Pango.SCALE)
@@ -75,7 +72,6 @@ def layout(widget, text, size=13):
     lay.set_font_description(font)
     lay.set_text(text or "")
     return lay
-
 
 def draw(win, cr):
     color = COLORS.get(status.lower(), COLORS["paused"])
@@ -119,7 +115,6 @@ def draw(win, cr):
         PangoCairo.show_layout(cr, tlay)
     cr.restore()
 
-
 def tick():
     global frame, offset
     frame += 1
@@ -130,13 +125,11 @@ def tick():
     window.queue_draw()
     return True
 
-
 def run(cmd):
     try:
         subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     except Exception:
         pass
-
 
 def on_button(widget, event):
     if event.button == 1:
@@ -147,14 +140,12 @@ def on_button(widget, event):
         run(["playerctl", "-p", "playerctld", "next"])
     return True
 
-
 def on_scroll(widget, event):
     if event.direction == Gdk.ScrollDirection.UP:
         run(["playerctl", "-p", "playerctld", "next"])
     elif event.direction == Gdk.ScrollDirection.DOWN:
         run(["playerctl", "-p", "playerctld", "previous"])
     return True
-
 
 refresh()
 window = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
@@ -184,3 +175,4 @@ window.add(area)
 window.show_all()
 GLib.timeout_add(REFRESH_MS, tick)
 Gtk.main()
+

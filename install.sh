@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Symlink the configs in this repo into ~/.config.
-#
-#   ./install.sh              # everything
-#   ./install.sh nvim waybar  # only these entries
-#
-# Existing targets are moved aside to <name>.pre-dotfiles (never deleted).
 
 set -euo pipefail
 
@@ -12,7 +6,6 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${XDG_CONFIG_HOME:-$HOME/.config}"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 
-# Every top-level entry in the repo that maps 1:1 into ~/.config.
 ENTRIES=(
 	alacritty btop environment.d fcitx5 fish glow
 	gtk-3.0 gtk-4.0 kitty mako menus mpv niri nvim
@@ -38,13 +31,11 @@ for name in "${SELECTED[@]}"; do
 		continue
 	fi
 
-	# Already points at this repo: nothing to do.
 	if [[ -L "$dst" && "$(readlink -f "$dst")" == "$(readlink -f "$src")" ]]; then
 		printf '  ok     %s\n' "$name"
 		continue
 	fi
 
-	# Back up whatever is there (file, dir, or a symlink to somewhere else).
 	if [[ -e "$dst" || -L "$dst" ]]; then
 		mv -- "$dst" "$dst.pre-dotfiles-$STAMP"
 		printf '  backup %s -> %s.pre-dotfiles-%s\n' "$name" "$name" "$STAMP"
@@ -56,3 +47,4 @@ done
 
 echo
 echo "Done. Restart niri (niri msg action quit / log back in) for WM changes to take effect."
+

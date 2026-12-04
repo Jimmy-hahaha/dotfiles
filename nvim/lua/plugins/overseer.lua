@@ -1,18 +1,6 @@
--- overseer.nvim — task runner for build / run / test
---
--- Keymaps (see plugins-setup.lua):
---   <leader>at  toggle task list
---   <leader>ar  pick and run a task
---
--- Templates below are generic and work for a single file or a whole project.
--- For CMake projects cmake-tools.nvim (lua/plugins/cmake.lua) drives the build
--- instead; overseer is the escape hatch for everything else.
-
 require("overseer").setup({
 	templates = { "builtin" },
-	-- Bottom split, resizable, doesn't steal focus.
 	task_list = {
-		-- recommended settings for vim-dispatch style workflows
 		bindings = {
 			["<C-l>"] = false,
 			["<C-h>"] = false,
@@ -28,10 +16,6 @@ require("overseer").setup({
 	},
 })
 
--- ---------------------------------------------------------------------------
--- Build / run the current C/C++ buffer
---   gcc/g++ with -g so gdb / codelldb can hit breakpoints
--- ---------------------------------------------------------------------------
 local function current_file()
 	local f = vim.api.nvim_buf_get_name(0)
 	if f == "" then
@@ -89,9 +73,6 @@ require("overseer").register_template({
 	end,
 })
 
--- ---------------------------------------------------------------------------
--- Run the last built binary (assumes <file without extension> next to the src)
--- ---------------------------------------------------------------------------
 require("overseer").register_template({
 	name = "C/C++: run current file",
 	builder = function()
@@ -110,16 +91,6 @@ require("overseer").register_template({
 	end,
 })
 
--- ---------------------------------------------------------------------------
--- Extra C flags (#ifdef debugging)
---
--- `<leader>bf` appends temporary -D flags to the next C/C++ build without
--- touching your config or CMakeLists. Useful when you need to compile with
--- -DDEBUG=1, -DLOG_LEVEL=3, -DNDEBUG etc. just once.
---
--- The value is asked for interactively and only applies to that one task run,
--- so nothing leaks between builds.
--- ---------------------------------------------------------------------------
 local extra_cflags = {}
 
 vim.keymap.set("n", "<leader>bf", function()
@@ -162,3 +133,4 @@ require("overseer").register_template({
 		}
 	end,
 })
+

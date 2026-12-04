@@ -1,9 +1,8 @@
--- Buffer/tab line at the top
 vim.opt.termguicolors = true
 
 require("bufferline").setup({
 	options = {
-		number = true, -- show buffer numbers
+		number = true,
 		close_command = "bd!",
 		mouse_enabled = true,
 		offsets = {
@@ -16,3 +15,4 @@ require("bufferline").setup({
 		},
 	},
 })
+

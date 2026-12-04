@@ -1,15 +1,7 @@
--- Look and feel.
---
---   lualine.nvim            statusline (the native one shows almost nothing)
---   indent-blankline (ibl)  indent guides with per-level colors
---
--- Both read colors from the active colorscheme, so they follow catppuccin
--- light/dark automatically.
-
 require("lualine").setup({
 	options = {
 		theme = "auto",
-		globalstatus = true, -- one statusline across all splits
+		globalstatus = true,
 		section_separators = { left = "", right = "" },
 		component_separators = { left = "│", right = "│" },
 	},
@@ -19,13 +11,11 @@ require("lualine").setup({
 		lualine_c = {
 			{
 				"filename",
-				path = 1, -- relative path: useful in deep C project trees
+				path = 1,
 				symbols = { modified = " ●", readonly = "", unnamed = "[No Name]" },
 			},
 		},
 		lualine_x = {
-			-- Shows the clangd server name once LSP attaches, so you can tell at a
-			-- glance whether the buffer is actually being analyzed.
 			{
 				function()
 					local clients = vim.lsp.get_clients({ bufnr = 0 })
@@ -55,8 +45,6 @@ require("lualine").setup({
 	},
 })
 
--- Indent guides. `scope` highlights the block the cursor is in, which makes
--- deeply nested if/for chains in C readable at a glance.
 require("ibl").setup({
 	indent = {
 		char = "│",
@@ -83,3 +71,4 @@ require("ibl").setup({
 		},
 	},
 })
+

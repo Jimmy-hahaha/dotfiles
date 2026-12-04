@@ -13,7 +13,6 @@ STATE = os.path.expanduser("~/.cache/waybar-mpris-scroll.json")
 PLAYER = "playerctld"
 ICONS = {"Playing": "󰏥", "Paused": "󰐌", "Stopped": ""}
 
-
 def ctrl(*args):
     try:
         out = subprocess.check_output(
@@ -26,10 +25,8 @@ def ctrl(*args):
     except Exception:
         return ""
 
-
 def cols(s):
     return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in s)
-
 
 def slice_cols(s, start, width):
     pos = 0
@@ -53,7 +50,6 @@ def slice_cols(s, start, width):
         used += w
     return "".join(out)
 
-
 def slice_from(s, start, width):
     out = []
     used = 0
@@ -67,10 +63,8 @@ def slice_from(s, start, width):
         used += w
     return "".join(out)
 
-
 def pad_cols(s, width):
     return s + "\u00a0" * max(0, width - cols(s))
-
 
 def load_state(title):
     try:
@@ -82,7 +76,6 @@ def load_state(title):
         pass
     return {"title": title, "offset": 0}
 
-
 def save_state(st):
     try:
         os.makedirs(os.path.dirname(STATE), exist_ok=True)
@@ -90,7 +83,6 @@ def save_state(st):
             json.dump(st, f)
     except Exception:
         pass
-
 
 def main():
     status = ""
@@ -129,6 +121,6 @@ def main():
         time.sleep(DELAY)
         tick += 1
 
-
 if __name__ == "__main__":
     main()
+

@@ -1,15 +1,3 @@
--- cmake-tools.nvim — configure / build / run CMake projects from inside Neovim
---
--- Commands:
---   :CMakeGenerate    configure (creates build/)
---   :CMakeBuild       build
---   :CMakeRun         run the selected executable target
---   :CMakeSelectBuildType / :CMakeSelectKit / :CMakeSelectTarget
---   :CMakeDebug       start the debugger on the selected target (uses nvim-dap)
---   :CMakeSettings    quick menu of everything
---
--- Suggested keymaps are registered lazily on the `cmake` filetype below.
-
 require("cmake-tools").setup({
 	cmake_command = "cmake",
 	cmake_build_directory = "build",
@@ -18,9 +6,8 @@ require("cmake-tools").setup({
 	cmake_console_size = 10,
 	cmake_show_console = "always",
 	cmake_build_type = "Debug",
-	cmake_use_preset = true, -- honour CMakePresets.json when present
+	cmake_use_preset = true,
 	cmake_regenerate_on_save = true,
-	-- Let clangd find compile_commands.json without a symlink dance.
 	cmake_compile_commands = true,
 	cmake_compile_commands_link = ".",
 })
@@ -36,3 +23,4 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.keymap.set("n", "<leader>bs", "<cmd>CMakeSettings<cr>", vim.tbl_extend("force", o, { desc = "CMake settings" }))
 	end,
 })
+

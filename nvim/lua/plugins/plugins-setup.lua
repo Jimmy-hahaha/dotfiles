@@ -5,101 +5,60 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     "clone",
     "--filter=blob:none",
     "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable", -- latest stable release
+    "--branch=stable",
     lazypath,
   })
 end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-	-- colorscheme manager
 	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
     {
         "saghen/blink.cmp",
-        -- optional: provides snippets for the snippet source
         dependencies = { "rafamadriz/friendly-snippets" },
 
-        -- use a release tag to download pre-built binaries
         version = "*",
-        -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
-        -- build = 'cargo build --release',
-        -- If you use nix, you can build from source using latest nightly rust with:
-        -- build = 'nix run .#build-plugin',
 
         opts = {
-            -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
-            -- 'super-tab' for mappings similar to vscode (tab to accept)
-            -- 'enter' for enter to accept
-            -- 'none' for no mappings
-            --
-            -- All presets have the following mappings:
-            -- C-space: Open menu or open docs if already open
-            -- C-n/C-p or Up/Down: Select next/previous item
-            -- C-e: Hide menu
-            -- C-k: Toggle signature help (if signature.enabled = true)
-            --
-            -- See :h blink-cmp-config-keymap for defining your own keymap
             keymap = {
-                -- Each keymap may be a list of commands and/or functions
                 preset = "enter",
-                -- Select completions
                 ["<Up>"] = { "select_prev", "fallback" },
                 ["<Down>"] = { "select_next", "fallback" },
                 ["<Tab>"] = { "select_next", "fallback" },
                 ["<S-Tab>"] = { "select_prev", "fallback" },
-                -- Scroll documentation
                 ["<C-b>"] = { "scroll_documentation_up", "fallback" },
                 ["<C-f>"] = { "scroll_documentation_down", "fallback" },
-                -- Show/hide signature
                 ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
             },
 
             appearance = {
-                -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-                -- Adjusts spacing to ensure icons are aligned
                 nerd_font_variant = "mono",
             },
 
             sources = {
-                -- `lsp`, `buffer`, `snippets`, `path` and `omni` are built-in
-                -- so you don't need to define them in `sources.providers`
                 default = { "lsp", "path", "snippets", "buffer" },
 
-                -- Sources are configured via the sources.providers table
             },
 
-            -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-            -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-            -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
-            --
-            -- See the fuzzy documentation for more information
             fuzzy = { implementation = "prefer_rust_with_warning" },
             completion = {
-                -- The keyword should only matchh against the text before
                 keyword = { range = "prefix" },
                 menu = {
-                    -- Use treesitter to highlight the label text for the given list of sources
                     draw = {
                         treesitter = { "lsp" },
                     },
                 },
-                -- Show completions after tying a trigger character, defined by the source
                 trigger = { show_on_trigger_character = true },
                 documentation = {
-                    -- Show documentation automatically
                     auto_show = true,
                 },
             },
 
-            -- Signature help when tying
             signature = { enabled = true },
         },
         opts_extend = { "sources.default" },
     },
 
-    -- ------------------------------------------------------------------
-    -- LSP
-    -- ------------------------------------------------------------------
     {
         "mason-org/mason.nvim",
         cmd = { "Mason", "MasonInstall", "MasonUninstall" },
@@ -110,12 +69,9 @@ require("lazy").setup({
             "mason-org/mason.nvim",
             "neovim/nvim-lspconfig",
         },
-        -- Loads eagerly so that `ensure_installed` in lua/plugins/lsp.lua runs
-        -- at startup and downloads the configured language servers.
         lazy = false,
     },
     { "neovim/nvim-lspconfig" },
-    -- Formatting -> lua/plugins/conform.lua (formatters + format-on-save)
     {
         "stevearc/conform.nvim",
         cmd = "ConformInfo",
@@ -125,16 +81,13 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- File explorer  ->  lua/plugins/neo-tree.lua
-    -- ------------------------------------------------------------------
     {
         "nvim-neo-tree/neo-tree.nvim",
         branch = "v3.x",
         dependencies = {
             "nvim-lua/plenary.nvim",
             "MunifTanjim/nui.nvim",
-            "nvim-tree/nvim-web-devicons", -- optional, but recommended
+            "nvim-tree/nvim-web-devicons",
         },
         lazy = false,
         cmd = "Neotree",
@@ -143,9 +96,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Bufferline  ->  lua/plugins/bufferline.lua
-    -- ------------------------------------------------------------------
     {
         "akinsho/bufferline.nvim",
         version = "*",
@@ -156,9 +106,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Terminal  ->  lua/plugins/toggleterm.lua
-    -- ------------------------------------------------------------------
     {
         "akinsho/toggleterm.nvim",
         version = "*",
@@ -167,9 +114,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Fuzzy finder  ->  lua/plugins/telescope.lua
-    -- ------------------------------------------------------------------
     {
         "nvim-telescope/telescope.nvim",
         dependencies = { "nvim-lua/plenary.nvim" },
@@ -180,8 +124,6 @@ require("lazy").setup({
             { "<leader>fb", "<cmd>Telescope buffers<cr>", desc = "Buffers" },
             { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc = "Help tags" },
             { "<leader>fr", "<cmd>Telescope oldfiles<cr>", desc = "Recent files" },
-            -- The rest of the pickers are bound in lua/plugins/telescope.lua,
-            -- which runs as telescope's config once a key fires.
             { "<leader>fs", "<cmd>Telescope lsp_document_symbols<cr>", desc = "Buffer symbols" },
             { "<leader>fS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", desc = "Workspace symbols" },
             { "<leader>fd", "<cmd>Telescope diagnostics<cr>", desc = "Diagnostics" },
@@ -199,22 +141,12 @@ require("lazy").setup({
             require("plugins.telescope")
         end,
     },
-    -- The old `nvim-telescope/telescope-fzf.nvim` repo was deleted; this is
-    -- its maintained successor. Requires the `fzf` binary on $PATH.
     {
         "nvim-telescope/telescope-fzf-native.nvim",
         dependencies = { "nvim-telescope/telescope.nvim" },
         cmd = "Telescope",
     },
 
-    -- ------------------------------------------------------------------
-    -- Treesitter  ->  lua/plugins/treesitter.lua
-    --
-    -- `main` is a full rewrite targeting Nvim 0.12 (this machine has 0.12.6).
-    -- The old `master` branch is frozen and only kept for Nvim 0.11.
-    -- Treesitter is NOT lazily loadable.
-    -- Build requires `tree-sitter-cli` on $PATH: pacman -S tree-sitter-cli
-    -- ------------------------------------------------------------------
     {
         "nvim-treesitter/nvim-treesitter",
         branch = "main",
@@ -225,9 +157,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Git hunks in the sign column  ->  lua/plugins/gitsigns.lua
-    -- ------------------------------------------------------------------
     {
         "lewis6991/gitsigns.nvim",
         event = { "BufReadPre", "BufNewFile" },
@@ -236,9 +165,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- <leader> hint popup (SPC is already the leader)
-    -- ------------------------------------------------------------------
     {
         "folke/which-key.nvim",
         event = "VeryLazy",
@@ -258,9 +184,6 @@ require("lazy").setup({
         },
     },
 
-    -- ------------------------------------------------------------------
-    -- Color preview (#RRGGBB, rgb(), hsl()) — useful with toggled bg colors
-    -- ------------------------------------------------------------------
     {
         "uga-rosa/ccc.nvim",
         event = "VeryLazy",
@@ -272,9 +195,6 @@ require("lazy").setup({
         },
     },
 
-    -- ------------------------------------------------------------------
-    -- Comments (gc / gcc)  ->  lua/plugins/editing.lua
-    -- ------------------------------------------------------------------
     {
         "numToStr/Comment.nvim",
         event = { "BufReadPre", "BufNewFile" },
@@ -283,16 +203,14 @@ require("lazy").setup({
         end,
     },
 
-    -- Auto-close brackets / quotes
     {
         "windwp/nvim-autopairs",
         event = "InsertEnter",
         opts = {
-            check_ts = true, -- use treesitter to avoid pairing inside strings/comments
+            check_ts = true,
         },
     },
 
-    -- Surround: sa / sd / sr, and gsa in normal mode
     {
         "kylechui/nvim-surround",
         version = "*",
@@ -300,9 +218,6 @@ require("lazy").setup({
         opts = {},
     },
 
-    -- ------------------------------------------------------------------
-    -- Task runner (build / run / test)  ->  lua/plugins/overseer.lua
-    -- ------------------------------------------------------------------
     {
         "stevearc/overseer.nvim",
         cmd = { "OverseerRun", "OverseerToggle", "OverseerOpen" },
@@ -316,16 +231,11 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Debugger (DAP)  ->  lua/plugins/dap.lua
-    -- codelldb is installed through Mason; it debugs C, C++ (and Rust).
-    -- ------------------------------------------------------------------
     {
         "mfussenegger/nvim-dap",
         dependencies = {
             { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" } },
             "theHamsta/nvim-dap-virtual-text",
-            -- `mason-nvim-dap` is what makes Mason know about `codelldb`.
             { "jay-babu/mason-nvim-dap.nvim", dependencies = { "mason-org/mason.nvim" } },
         },
         keys = {
@@ -343,9 +253,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- CMake integration  ->  lua/plugins/cmake.lua
-    -- ------------------------------------------------------------------
     {
         "Civitasv/cmake-tools.nvim",
         ft = "cmake",
@@ -356,9 +263,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Symbol outline  ->  lua/plugins/aerial.lua
-    -- ------------------------------------------------------------------
     {
         "stevearc/aerial.nvim",
         cmd = "AerialToggle",
@@ -375,10 +279,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Small QoL plugins  ->  lua/plugins/qol.lua
-    -- The `keys`/`config` live in that file; specs here stay minimal.
-    -- ------------------------------------------------------------------
     {
         "ahmedkhalf/project.nvim",
         event = "VeryLazy",
@@ -417,9 +317,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Debug UI  ->  lua/plugins/dap-view.lua
-    -- ------------------------------------------------------------------
     {
         "igorlfs/nvim-dap-view",
         dependencies = { "mfussenegger/nvim-dap" },
@@ -433,9 +330,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Navigation / reading  ->  lua/plugins/nav.lua
-    -- ------------------------------------------------------------------
     {
         "folke/flash.nvim",
         event = "VeryLazy",
@@ -458,9 +352,6 @@ require("lazy").setup({
         },
     },
 
-    -- ------------------------------------------------------------------
-    -- Telescope ui-select  ->  lua/plugins/ui-select.lua
-    -- ------------------------------------------------------------------
     {
         "nvim-telescope/telescope-ui-select.nvim",
         dependencies = { "nvim-telescope/telescope.nvim" },
@@ -470,9 +361,6 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- Git worktrees  ->  lua/plugins/worktree.lua
-    -- ------------------------------------------------------------------
     {
         "ThePrimeagen/git-worktree.nvim",
         dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
@@ -486,15 +374,8 @@ require("lazy").setup({
         end,
     },
 
-    -- ------------------------------------------------------------------
-    -- C/C++ extras  ->  lua/plugins/extras.lua
-    -- grug-far (project search & replace) + source/header switch keymap.
-    -- ------------------------------------------------------------------
     { import = "plugins.extras" },
 
-    -- ------------------------------------------------------------------
-    -- Look and feel  ->  lua/plugins/appearance.lua
-    -- ------------------------------------------------------------------
     {
         "nvim-lualine/lualine.nvim",
         dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -511,7 +392,5 @@ require("lazy").setup({
     },
 })
 
--- LSP setup lives here so that `ensure_installed` runs once mason-lspconfig
--- is loaded (see the spec above).
 require("plugins.lsp")
 

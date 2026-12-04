@@ -1,16 +1,3 @@
--- gitsigns.nvim — hunk markers in the sign column
---
--- Keymaps (buffer-local, set once the plugin attaches):
---   ]c / [c   next / previous hunk
---   <leader>gp  preview hunk diff
---   <leader>gs  stage hunk
---   <leader>gr  reset hunk
---   <leader>gS  stage whole buffer
---   <leader>gR  reset whole buffer
---   <leader>gb  blame current line
---   <leader>gB  toggle full-line blame
---   <leader>gd  diff against index
-
 local gs = require("gitsigns")
 
 gs.setup({
@@ -24,7 +11,6 @@ gs.setup({
 	},
 	current_line_blame = false,
 	current_line_blame_opts = { delay = 300 },
-	-- Word-level diff inside changed lines; makes small C edits easy to spot.
 	word_diff = true,
 })
 
@@ -61,3 +47,4 @@ vim.api.nvim_create_autocmd("BufEnter", {
 		end
 	end,
 })
+

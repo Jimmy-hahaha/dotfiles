@@ -1,16 +1,8 @@
--- C/C++ additions on top of the existing config.
---
---   grug-far.nvim   project-wide search & replace (ripgrep, undo-able)
---   <leader>cv      switch source <-> header (clangd's built-in command)
-
 return {
-	-- ------------------------------------------------------------------
 	-- grug-far.nvim — project-wide search & replace (spectre.nvim 的替代品)
-	--
 	-- <leader>sr  打开面板：填 search / replace，按 <localleader>r 全部替换，
 	--             <localleader>f 逐个确认，<localleader>s 保存为 quickfix
 	-- 纯 Lua 无外部依赖，使用 ripgrep，支持 .gitignore + 撤销全部改动。
-	-- ------------------------------------------------------------------
 	{
 		"MagicDuck/grug-far.nvim",
 		cmd = "GrugFar",
@@ -40,12 +32,6 @@ return {
 		},
 	},
 
-	-- ------------------------------------------------------------------
-	-- source <-> header switch (clangd ships this command for free)
-	--
-	-- clangd's client command is only registered on buffers where clangd
-	-- attached, so the mapping is a no-op guard instead of a hard error.
-	-- ------------------------------------------------------------------
 	{
 		"neovim/nvim-lspconfig",
 		init = function()
@@ -62,3 +48,4 @@ return {
 		end,
 	},
 }
+
